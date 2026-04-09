@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div id = "myhello">Hello</div>
+    <input id="firstname" name="first" value="ทดสอบ">
+
+    <div>
+        <h1>สิ่งที่สนใจ</h1>
+        <div id = "NewContent">
+        <!--แสดงสิ่งที่สนใจ-->
+        </div>
+    </div>
+
+    <div>
+        <input type="checkbox" name="interest" value="หนังสือ">หนังสือ
+        <input type="checkbox" name="interest" value="เกม">เกม
+        <input type="checkbox" name="interest" value="กีฬา">กีฬา
+    </div>
+
+    <div>
+        <button onclick = "submitInterest()">สิ่งที่สนใจ</button>
+    </div>
+
+    <div>
+        <button onclick='buttonClick()'>คลิก</button>
+    </div>
+
+    <div>
+        <button id="submit_btn" onclick='submitData()'>ส่งข้อมูล</button>
+    </div>
+
+    <div id="hellomyname"> Hello
+        <span style="display: none;">My name</span>
+    </div>
+
+    <div id="mycontent">HTML ใหม่</div>
+
+    <a id = "thislink" href="https://uma.pure-db.com/en-us/search?searchInfo=eyJnYW1lU2VydmVyQ29kZSI6ImphcGFuIiwicGFydG5lckNhcmRJZHMiOltdLCJzdXBwb3J0Q2FyZElkIjowLCJzdXBwb3J0Q2FyZExpbWl0QnJlYWsiOjQsImV4Y2x1ZGVDYXJkSWRzIjpbXSwiZXhjbHVkZUNhcmRTZWFyY2hUeXBlIjowLCJibHVlRmFjdG9ycyI6W10sInJlZEZhY3RvcnMiOltdLCJncmVlbkZhY3RvcnMiOltdLCJjb21tb25Ta2lsbEZhY3RvcnMiOltdLCJyYWNlRmFjdG9ycyI6W10sInNjZW5hcmlvRmFjdG9ycyI6W10sIm90aGVyRmFjdG9ycyI6W10sIndoaXRlRmFjdG9yQ291bnRDb25kaXRpb25zIjpbXSwid2luQ291bnQiOjAsImcxV2luQ291bnQiOjAsInNlYXJjaENvdW50IjoxMDAsImV4Y2x1ZGVGdWxsRm9sbG93ZXJVc2VyIjp0cnVlLCJleGNsdWRlQXJjaGl2ZWRDaGFyYSI6dHJ1ZX0%3D" target="_blank">ม้า</a>
+
+
+
+<script>
+    //1.
+    console.log('Hello');
+
+    let firstnameDOM=document.getElementById('firstname');
+
+    console.log(firstnameDOM.value);
+    //2.
+    console.log(document.getElementById('firstname').value);
+    console.log(document.querySelector('#firstname').value);
+    console.log(document.querySelector('input[name = "first"]').value);
+    //3.
+    let hobby=document.querySelectorAll('input[name=interest]');
+    console.log(hobby.length);
+    //4.
+    for(let i=0; i < hobby.length; i++){
+
+        console.log(hobby[i].value);
+    }
+    //5.
+    function buttonClick(){
+        console.log('คลิกแล้ว');
+    };
+    //.5-5
+    let btn = document.getElementById('submit_btn');
+    btn.addEventListener('click',submitData());
+    //ปุ่มจาง
+    function submitData(){
+        console.log('ส่งข้อมูลแล้ว');
+        btn.setAttribute('disabled','true');
+    };
+    //6.
+    const myname = document.getElementById('hellomyname');
+    console.log(myname);
+    console.log(myname.textContent);
+    console.log(myname.innerText);
+    console.log(myname.innerHTML);
+
+    let myhtml = '<ul>';
+        myhtml = '<li>' + firstnameDOM.value + '<li>';
+        myhtml = '<ul>';
+
+    console.log(document.getElementById('mycontent').innerHTML=myhtml);
+    document.getElementById('mycontent').innerHTML=myhtml;
+
+    let setCSS=document.getElementById('myhello');
+    setCSS.style.backgroundColor = 'blue';
+    setCSS.style.color = 'yellow';
+
+    let thislinkDOM = document.getElementById('thislink');
+    console.log(thislinkDOM.getAttribute('href'));
+    //เปลี่ยนลิงค์
+    thislinkDOM.setAttribute('href','https://www.youtube.com');
+
+    function submitInterest(){
+        let interestDOM=document.querySelectorAll('input[name=interest]');
+        let contentHTML = '<ul>';
+        for(let i=0; i < interestDOM.length; i++){
+            if(interestDOM[i].check){
+                console.log(interestDOM[i].value);
+                contentHTML += '<li>' + interestDOM[i].value + '<li>' ;
+            }
+        }
+        contentHTML += '<ul>';
+    }
+
+</script>
+</body>
+</html>
